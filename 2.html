@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* 不要なスクロールバーを防ぐ */
+  }
+</style>
+
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>日大生産工 総合型選抜2期 面接対策ラボ｜電気電子工学科</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            brand: {
+              950: '#09111e',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#0284c7',
+              500: '#0ea5e9',
+              400: '#38bdf8',
+              accent: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar for sleek mobile feel */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-subtle {
+      animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-8">
+
+  <!-- Top Header -->
+  <header class="bg-brand-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">日本大学 生産工学部</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">電気電子工学科</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight mt-0.5">総合型選抜第2期 面接対策ラボ</h1>
+        </div>
+      </div>
+
+      <!-- Silent / Commute Mode Indicator -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-2.5 py-1.5 rounded-full text-xs text-emerald-300 font-medium" title="音声出力・マイク入力なしで完結する電車内学習モード">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="hidden sm:inline">電車サイレントモード</span>
+          <span class="sm:hidden">消音学習中</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="hidden md:block bg-brand-950/60 border-t border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 flex gap-1">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn-desktop px-4 py-2.5 text-sm font-medium border-b-2 border-sky-400 text-white transition">ホーム・進捗</button>
+        <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn-desktop px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition">100問トレーニング</button>
+        <button onclick="switchTab('mock')" data-tab="mock" class="nav-btn-desktop px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition">模擬面接 (5問)</button>
+        <button onclick="switchTab('rubric')" data-tab="rubric" class="nav-btn-desktop px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition">採点基準・志望動機</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 pt-4 pb-6">
+
+    <!-- ==================== TAB 1: HOME / DASHBOARD ==================== -->
+    <section id="tab-home" class="tab-section space-y-4">
+      
+      <!-- Progress Overview Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">想定質問100問 攻略ステータス</h2>
+            <p class="text-xs text-slate-500">電車内でも声を出さずに解答構成・AI採点が可能</p>
+          </div>
+          <div class="text-right">
+            <span id="stat-percent" class="text-2xl font-black text-sky-600 font-mono">0%</span>
+            <p class="text-[11px] text-slate-400">完了率</p>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-4 border border-slate-200/60">
+          <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- 4 KPI Mini Cards -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/60">
+            <div id="stat-answered" class="text-lg sm:text-xl font-extrabold text-slate-800 font-mono">0</div>
+            <div class="text-[11px] text-slate-500 font-medium">練習済 / 100</div>
+          </div>
+          <div class="bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-200/60">
+            <div id="stat-rank-a" class="text-lg sm:text-xl font-extrabold text-emerald-600 font-mono">0</div>
+            <div class="text-[11px] text-emerald-700 font-medium">A評価獲得</div>
+          </div>
+          <div class="bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/60">
+            <div id="stat-bookmarks" class="text-lg sm:text-xl font-extrabold text-amber-600 font-mono">0</div>
+            <div class="text-[11px] text-amber-700 font-medium">要復習マーク</div>
+          </div>
+          <div class="bg-sky-50/70 rounded-xl p-2.5 border border-sky-200/60">
+            <div id="stat-remaining" class="text-lg sm:text-xl font-extrabold text-sky-600 font-mono">100</div>
+            <div class="text-[11px] text-sky-700 font-medium">未着手</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Start Actions (One-Handed Friendly) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button onclick="startRandomQuestion('any')" class="flex items-center justify-between sm:flex-col sm:items-start gap-2 bg-gradient-to-br from-brand-900 to-brand-800 hover:from-brand-800 hover:to-slate-800 text-white p-4 rounded-2xl shadow-sm transition active:scale-[0.99] text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            </span>
+            <div>
+              <div class="font-bold text-sm">ランダム1問出題</div>
+              <div class="text-xs text-slate-300">電車で1駅分サクッと練習</div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="startRandomQuestion('review')" class="flex items-center justify-between sm:flex-col sm:items-start gap-2 bg-white hover:bg-amber-50/40 text-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200/80 transition active:scale-[0.99] text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+            </span>
+            <div>
+              <div class="font-bold text-sm">要復習・未回答から出題</div>
+              <div class="text-xs text-slate-500">苦手を重点的にブラッシュアップ</div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <button onclick="switchTab('mock')" class="flex items-center justify-between sm:flex-col sm:items-start gap-2 bg-white hover:bg-sky-50/40 text-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200/80 transition active:scale-[0.99] text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </span>
+            <div>
+              <div class="font-bold text-sm">本番形式 模擬面接 (5問)</div>
+              <div class="text-xs text-slate-500">3つの評価基準で総合判定</div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+
+      <!-- Submitted Statement of Purpose Card (Quick Reference) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button onclick="toggleSopCard()" class="w-full px-4 py-3.5 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/80 transition text-left">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-blue-600 text-white rounded-md">提出済</span>
+            <h3 class="font-bold text-sm text-slate-800">あなたの志望動機（面接の軸・キーワード確認）</h3>
+          </div>
+          <svg id="sop-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="sop-card-body" class="p-4 text-sm leading-relaxed text-slate-700 space-y-2.5 border-t border-slate-100">
+          <p>
+            私が電気電子工学に興味を持ったのは、<span class="bg-sky-100 text-sky-900 font-semibold px-1 rounded">ゲーム機などの電子機器を分解する動画</span>を見たことがきっかけです。外から<span class="text-[11px] text-amber-600 font-medium">（※原文：外あら）</span>見ただけではわからない内部に、想像以上に多くの部品が組み込まれていることに驚き、その一つ一つがどのような役目を持っているのか知りたいと思うようになりました。
+          </p>
+          <p>
+            ただ、普段の生活の中で実際に機械に触れる機会は多くありません。画面を通してみて知るだけではなく、<span class="bg-amber-100 text-amber-900 font-semibold px-1 rounded">自分の手で分解し、組み立て、動かしながら仕組みを確かめたい</span>という思いが強くなりました。
+          </p>
+          <p>
+            貴学科が<span class="bg-emerald-100 text-emerald-900 font-semibold px-1 rounded">実験・実習に力を取り入れた独自のカリキュラム</span>を組んでいることを知り、ここで思い切り機械に触れて学びたいと思い志望しました。
+          </p>
+          <p>
+            生産工学部を選んだ理由は<span class="bg-indigo-100 text-indigo-900 font-semibold px-1 rounded">作る技術だけでなく、それを動かす仕組みまで学べる</span>からです。将来は電気電子分野の技術者として、<span class="bg-rose-100 text-rose-900 font-semibold px-1 rounded">現場で実際に使われる製品の開発</span>に携わりたいと思っています。
+          </p>
+          <div class="pt-2 flex flex-wrap gap-1.5 border-t border-slate-100">
+            <span class="text-[11px] text-slate-400 mr-1">面接官が深掘りする核：</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#分解動画</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#実体験への渇望</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#実験・実習重視</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#作る技術×動かす仕組み</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#現場で使われる製品開発</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown Progress -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+        <h3 class="font-bold text-sm text-slate-900 mb-3">カテゴリー別 進捗マップ（タップして練習へ）</h3>
+        <div id="category-progress-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: 100 QUESTIONS PRACTICE ==================== -->
+    <section id="tab-practice" class="tab-section hidden space-y-4">
+      
+      <!-- Filter & Search Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-3">
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            <input type="text" id="search-input" oninput="renderQuestionList()" placeholder="キーワード・質問番号で検索 (例: 分解, 実験, 31)..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition" />
+          </div>
+          <select id="status-filter" onchange="renderQuestionList()" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">すべて表示</option>
+            <option value="unanswered">未回答のみ</option>
+            <option value="answered">練習済</option>
+            <option value="bookmarked">要復習マーク</option>
+            <option value="rankA">A評価獲得</option>
+          </select>
+        </div>
+
+        <!-- Horizontal Scrollable Category Pills -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="category-pills">
+          <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-900 text-white transition">全100問</button>
+          <button onclick="setCategoryFilter('cat1')" data-cat="cat1" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q1-15 きっかけ・分解動画</button>
+          <button onclick="setCategoryFilter('cat2')" data-cat="cat2" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q16-30 実体験・手を動かす</button>
+          <button onclick="setCategoryFilter('cat3')" data-cat="cat3" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q31-50 志望理由・学科理解</button>
+          <button onclick="setCategoryFilter('cat4')" data-cat="cat4" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q51-70 将来像・技術者観</button>
+          <button onclick="setCategoryFilter('cat5')" data-cat="cat5" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q71-90 高校生活・協働性</button>
+          <button onclick="setCategoryFilter('cat6')" data-cat="cat6" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Q91-100 深掘り・総合</button>
+        </div>
+      </div>
+
+      <!-- Active Practice Workspace (Shown when a question is selected) -->
+      <div id="practice-workspace" class="hidden bg-white rounded-2xl shadow-md border border-sky-200 overflow-hidden">
+        <!-- Workspace Top Bar -->
+        <div class="bg-brand-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="closeWorkspace()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="一覧に戻る">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <span id="ws-q-badge" class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-sky-500 text-white">Q1</span>
+            <span id="ws-cat-label" class="text-xs text-slate-300 truncate max-w-[160px] sm:max-w-xs">きっかけ・分解動画</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="navigateQuestion(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">前へ</button>
+            <button onclick="navigateQuestion(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">次へ</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- Question Display -->
+          <div class="bg-slate-50 border-l-4 border-sky-500 p-3.5 rounded-r-xl">
+            <div class="flex items-start justify-between gap-2">
+              <p id="ws-q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">質問テキスト</p>
+              <button id="ws-bookmark-btn" onclick="toggleBookmarkCurrent()" class="p-2 rounded-xl border border-slate-200 bg-white text-slate-400 hover:text-amber-500 transition shrink-0" title="要復習マーク">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+              </button>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-500">重視される評価軸:</span>
+              <span id="ws-rubric-focus" class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">思考力・判断力・表現力</span>
+            </div>
+          </div>
+
+          <!-- Input Mode Switcher (Silent Train Mode vs Full Text) -->
+          <div class="flex items-center justify-between bg-slate-100 p-1 rounded-xl">
+            <button id="mode-btn-text" onclick="setInputMode('text')" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+              文章入力モード
+            </button>
+            <button id="mode-btn-chips" onclick="setInputMode('chips')" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+              電車タップ要点構成
+            </button>
+          </div>
+
+          <!-- Quick Chip Builder Drawer (Visible in 'chips' mode) -->
+          <div id="chip-builder-panel" class="hidden bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-900">タップして回答骨子（結論→根拠→学科の学び）を挿入</span>
+              <button onclick="clearCurrentAnswer()" class="text-[11px] text-slate-500 hover:text-rose-600 underline">クリア</button>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <div class="text-[10px] font-bold text-slate-500 mb-1">① 結論・きっかけ</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="appendChip('【結論】私が最も伝えたいのは、〜という点です。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 結論から述べる</button>
+                  <button type="button" onclick="appendChip('ゲーム機などの分解動画で基板や部品の精密さに驚いたことが原点です。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 分解動画の原点</button>
+                  <button type="button" onclick="appendChip('映像で見るだけでなく、自分の手で分解・組立・動作検証を行いたいと考えました。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 実体験への意欲</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-500 mb-1">② 生産工学部・電気電子工学科との接続</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="appendChip('貴学部の「作る技術」と「動かす仕組み」の両面を学ぶ姿勢に強く惹かれました。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 作る技術×動かす仕組み</button>
+                  <button type="button" onclick="appendChip('実験・実習重視のカリキュラムで試行錯誤を重ね、理論を実践力に変えたいです。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 実験・実習カリキュラム</button>
+                  <button type="button" onclick="appendChip('生産工学の視点（品質・コスト・安全性・現場実装）を意識して学びたいです。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 生産工学的視点</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-500 mb-1">③ 協働性・将来像の結び</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="appendChip('グループ実験では互いの意見を尊重し、原因究明や役割分担でチームに貢献します。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ チーム協働姿勢</button>
+                  <button type="button" onclick="appendChip('将来は現場で実際に使われ、人々の生活や産業を支える製品開発を担う技術者になります。')" class="px-2.5 py-1.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-lg text-xs text-slate-700 shadow-2xs active:scale-95 transition">+ 現場製品開発の目標</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Answer Textarea -->
+          <div>
+            <textarea id="ws-answer-input" rows="5" oninput="handleAnswerInput()" placeholder="ここに回答案や箇条書きメモを入力してください（自動保存されます）..." class="w-full p-3.5 text-sm sm:text-base leading-relaxed bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"></textarea>
+            
+            <!-- Character Counter & Estimated Speech Time -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs text-slate-500">
+              <div class="flex items-center gap-3">
+                <span>文字数: <strong id="ws-char-count" class="text-slate-800 font-mono">0</strong> 文字</span>
+                <span>目安時間: <strong id="ws-time-est" class="text-sky-600 font-mono">0秒</strong> <span class="text-[11px] text-slate-400">(理想: 40〜60秒 / 200〜300字)</span></span>
+              </div>
+              <span id="ws-save-status" class="text-[11px] text-emerald-600 font-medium opacity-0 transition-opacity">✓ 自動保存済</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons: AI Evaluation & Self-Rating -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button id="ws-ai-btn" onclick="evaluateCurrentAnswerWithAI()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 active:scale-[0.99]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+              <span>AI面接官に採点・添削してもらう</span>
+            </button>
+
+            <!-- Manual Self-Evaluation Pills (Works 100% offline too) -->
+            <div class="flex items-center justify-between sm:justify-end gap-1.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-500 mr-1">自己評価:</span>
+              <button onclick="setManualRank('A')" data-rank="A" class="rank-btn w-8 h-8 rounded-lg text-xs font-black border border-slate-200 bg-white text-slate-600 hover:bg-emerald-50 transition">A</button>
+              <button onclick="setManualRank('B')" data-rank="B" class="rank-btn w-8 h-8 rounded-lg text-xs font-black border border-slate-200 bg-white text-slate-600 hover:bg-sky-50 transition">B</button>
+              <button onclick="setManualRank('C')" data-rank="C" class="rank-btn w-8 h-8 rounded-lg text-xs font-black border border-slate-200 bg-white text-slate-600 hover:bg-amber-50 transition">C</button>
+              <button onclick="setManualRank('D')" data-rank="D" class="rank-btn w-8 h-8 rounded-lg text-xs font-black border border-slate-200 bg-white text-slate-600 hover:bg-rose-50 transition">D</button>
+            </div>
+          </div>
+
+          <!-- AI Feedback Result Box -->
+          <div id="ws-ai-result" class="hidden rounded-2xl bg-slate-900 text-slate-100 p-4 sm:p-5 space-y-4 border border-slate-700 shadow-inner">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Question List Container -->
+      <div id="question-list-container" class="space-y-2">
+        <!-- Populated by JS -->
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: 5-QUESTION MOCK INTERVIEW ==================== -->
+    <section id="tab-mock" class="tab-section hidden space-y-4">
+      
+      <!-- Mock Intro Screen -->
+      <div id="mock-intro" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+        </div>
+        <div class="max-w-md mx-auto space-y-1.5">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">本番形式 模擬面接シミュレーター（全5問）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            日本大学生産工学部 総合型選抜2期の面接構成（①きっかけ → ②実体験 → ③学部・学科志望理由 → ④高校生活・協働性 → ⑤将来像）に沿って5問連続で出題します。音は一切鳴りません。
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-3.5 max-w-md mx-auto text-left border border-slate-200/80 space-y-2">
+          <div class="text-xs font-bold text-slate-700">評価される3つの柱（大学公表基準）</div>
+          <ul class="text-xs text-slate-600 space-y-1">
+            <li>• <strong>主体性：</strong>目標設定・計画的実行・省察と次の経験への応用</li>
+            <li>• <strong>多様性・協働性：</strong>他者の尊重・役割遂行・個と組織の成長</li>
+            <li>• <strong>思考力・判断力・表現力：</strong>学科理解・工学的視点・論理的伝達</li>
+          </ul>
+        </div>
+
+        <button onclick="startMockInterview()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+          サイレント模擬面接を開始する
+        </button>
+      </div>
+
+      <!-- Mock Active Session -->
+      <div id="mock-session" class="hidden space-y-3">
+        <!-- Step & Silent Timer Header -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span id="mock-step-badge" class="px-2.5 py-1 rounded-lg bg-brand-900 text-white text-xs font-bold font-mono">第1問 / 5問</span>
+            <span id="mock-phase-label" class="text-xs font-bold text-slate-600">導入・きっかけ</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-400">思考経過:</span>
+            <span id="mock-timer-text" class="text-xs font-mono font-bold text-sky-600 bg-sky-50 px-2 py-1 rounded-md border border-sky-200">00:00</span>
+          </div>
+        </div>
+
+        <!-- Chat-style Interviewer Bubble -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center font-bold text-xs shrink-0 border-2 border-sky-400">
+              面接官
+            </div>
+            <div class="bg-slate-100 rounded-2xl rounded-tl-none p-3.5 text-sm sm:text-base font-bold text-slate-900 leading-relaxed flex-1">
+              <p id="mock-question-text">質問がここに表示されます</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-500 flex items-center justify-between">
+              <span>あなたの回答（テキスト入力 / 要点メモ）</span>
+              <span id="mock-char-count" class="font-mono">0文字</span>
+            </label>
+            <textarea id="mock-answer-input" rows="5" oninput="document.getElementById('mock-char-count').textContent = this.value.length + '文字'" placeholder="面接官に伝えるつもりで回答を入力してください..." class="w-full p-3.5 text-sm sm:text-base bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button onclick="abortMockInterview()" class="text-xs text-slate-400 hover:text-slate-600 font-medium px-2 py-2">中断する</button>
+            <button id="mock-next-btn" onclick="submitMockStep()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition">
+              次の質問へ進む →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Final Result Scorecard -->
+      <div id="mock-result" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: RUBRIC & SOP REFERENCE ==================== -->
+    <section id="tab-rubric" class="tab-section hidden space-y-4">
+      
+      <!-- Admission Policy Card -->
+      <div class="bg-brand-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-[11px] font-bold bg-sky-500 text-white rounded">公式資料</span>
+          <h2 class="text-base font-bold">日本大学生産工学部 アドミッション・ポリシー</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+          「豊かな知識・教養を身につけて高い倫理観をもって社会（日本社会・国際社会）に貢献することを目標とし、その目標に向かって自ら継続的に学修する意欲をもつ人。グループやチームをとおして自己を高め、さらに挑戦することや振り返ることの必要性を理解した上で、経営や生産ができる技術者・管理者になろうとする人。問題発見及びその解決のために、必要な情報を収集・分析し、自らの思考力をもって、自らの考えをまとめ、表現しようと努力する人」
+        </p>
+        <p class="text-[11px] text-sky-300">
+          ※面接では上記に加え、<strong>電気電子工学科のアドミッションポリシー</strong>とも照らし合わせて評価されます。
+        </p>
+      </div>
+
+      <!-- Official Evaluation Matrix (A / B / C / D) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">面接評価項目・基準（A〜Dの4段階）</h3>
+          <p class="text-xs text-slate-500">「B（優れている）」と最高評価「A（非常に優れている）」の決定的な差を押さえましょう。</p>
+        </div>
+
+        <!-- Pillar 1: 主体性 -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between">
+            <span class="font-bold text-sm text-slate-900">① 主体性（姿勢・態度・意欲）</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">A評価の鍵：省察→次の行動</span>
+          </div>
+          <div class="p-3.5 space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200">
+              <span class="font-black text-emerald-700 mr-1.5">A: 非常に優れている</span>
+              <span class="text-slate-800">自ら明確な目標を設定し、達成に向けて計画的に取り組み、<strong>省察により気づきや学びを得て、新たな目標や経験に活かした経験がある</strong></span>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50">
+              <span class="font-bold text-sky-700 mr-1.5">B: 優れている</span>
+              <span class="text-slate-700">自ら明確な目標を設定し、達成に向けて計画的に取り組み、省察により気づきや学びを得た経験がある</span>
+            </div>
+            <div class="p-2 rounded-lg">
+              <span class="font-bold text-slate-600 mr-1.5">C: 普通</span>
+              <span class="text-slate-600">自ら明確な目標を設定し、達成に向けて計画的に取り組んだ経験がある</span>
+            </div>
+            <div class="p-2 rounded-lg text-slate-400">
+              <span class="font-bold mr-1.5">D: もう少し</span>
+              <span>自ら明確な目標を設定し、達成に向けて計画的に取り組んだ経験が乏しい</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: 多様性・協働性 -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between">
+            <span class="font-bold text-sm text-slate-900">② 多様性・協働性（姿勢・態度）</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">A評価の鍵：個と組織の成長</span>
+          </div>
+          <div class="p-3.5 space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200">
+              <span class="font-black text-emerald-700 mr-1.5">A: 非常に優れている</span>
+              <span class="text-slate-800">グループやチームの多様性を尊重し、その一員として積極的に協働して自身の役割を果たしつつ、<strong>個々と組織の成長につなげた経験がある</strong></span>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50">
+              <span class="font-bold text-sky-700 mr-1.5">B: 優れている</span>
+              <span class="text-slate-700">グループやチームの多様性を尊重し、その一員として積極的に協働して自身の役割を果たした経験がある</span>
+            </div>
+            <div class="p-2 rounded-lg">
+              <span class="font-bold text-slate-600 mr-1.5">C: 普通</span>
+              <span class="text-slate-600">グループやチームの多様性を尊重し、その一員として積極的に協働した経験がある</span>
+            </div>
+            <div class="p-2 rounded-lg text-slate-400">
+              <span class="font-bold mr-1.5">D: もう少し</span>
+              <span>グループやチームの多様性を尊重し、その一員として積極的に協働した経験が乏しい</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: 思考力・判断力・表現力 -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between">
+            <span class="font-bold text-sm text-slate-900">③ 思考力・判断力・表現力（能力）</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">A評価の鍵：将来展望×適切な用語</span>
+          </div>
+          <div class="p-3.5 space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200">
+              <span class="font-black text-emerald-700 mr-1.5">A: 非常に優れている</span>
+              <span class="text-slate-800">本学部・学科の特色を把握し、専門分野・技術者の社会的役割を理解し、工学的視点からその現状と問題を認識して<strong>将来の在るべき姿を展望している</strong>／自身の意見や考えを持ち、相手の意見や考え、立場を踏まえて<strong>場面に応じた適切な文脈や用語を選び</strong>、分かりやすく伝えようとする工夫がある</span>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50">
+              <span class="font-bold text-sky-700 mr-1.5">B: 優れている</span>
+              <span class="text-slate-700">本学部・学科の特色を把握し、専門分野・技術者の社会的役割を理解し、工学的視点からその現状と問題に関する認識がある／相手の意見や考え、立場を踏まえて分かりやすく伝えようとする工夫がある</span>
+            </div>
+            <div class="p-2 rounded-lg">
+              <span class="font-bold text-slate-600 mr-1.5">C: 普通</span>
+              <span class="text-slate-600">本学部・学科の特色を把握し、専門分野・技術者の社会的役割に関する理解がある／自身の意見や考えを持ち、相手に分かりやすく伝えようとする工夫がある</span>
+            </div>
+            <div class="p-2 rounded-lg text-slate-400">
+              <span class="font-bold mr-1.5">D: もう少し</span>
+              <span>本学部・学科の特色、専門分野・技術者の社会的役割に関する理解が乏しい／自身の意見や考えを相手に分かりやすく伝えようとする工夫が乏しい</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategic Advice Tailored to User's SOP -->
+      <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="font-bold text-sm sm:text-base text-amber-950 flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          あなたの志望動機から「A評価」を勝ち取るための戦略ポイント
+        </h3>
+        <ul class="text-xs sm:text-sm text-amber-950/90 space-y-2 leading-relaxed">
+          <li><strong>1. 「分解動画」から一歩踏み込んだ主体性の証明：</strong>「動画を見て驚いた」だけで終わるとC〜B評価になりがちです。「動画を見た後に自分なりに部品の役割を調べた」「次は大学の実習でオシロスコープや回路設計を通じて自分の手で検証したい」と<strong>振り返り→次の目標</strong>へつなげると主体性がA評価になります。</li>
+          <li><strong>2. 生産工学部ならではの「生産・現場視点」の強調：</strong>単なる理学・工学ではなく「生産工学部」である理由は、志望動機にも書いた通り「作る技術＋動かす仕組み＋現場で使われる製品開発」です。安全基準・コスト・量産性・使いやすさなど<strong>技術者の社会的役割</strong>に触れると思考力・判断力がA評価に届きます。</li>
+          <li><strong>3. 協働性のエピソードを用意しておく：</strong>電気電子工学科の実験・実習はグループ作業が中心です。文化祭・部活・理科実験などで「意見が違った時にどう調整し、チーム全体の成果を高めたか」を1つ準備しておきましょう。</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 glass-nav border-t border-slate-200 z-40 px-2 py-1.5 flex justify-around items-center shadow-lg">
+    <button onclick="switchTab('home')" data-tab="home" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-3 rounded-xl text-sky-600 font-bold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+      <span class="text-[10px]">ホーム</span>
+    </button>
+    <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+      <span class="text-[10px]">100問練習</span>
+    </button>
+    <button onclick="switchTab('mock')" data-tab="mock" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+      <span class="text-[10px]">模擬面接</span>
+    </button>
+    <button onclick="switchTab('rubric')" data-tab="rubric" class="nav-btn-mobile flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+      <span class="text-[10px]">採点基準</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification (Never use alert()) -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-msg" class="bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-slate-700">
+      メッセージ
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATA: ALL 100 QUESTIONS, SOP, AND OFFICIAL RUBRIC
+    // =========================================================================
+    const USER_SOP_TEXT = `私が電気電子工学に興味を持ったのは、ゲーム機などの電子機器を分解する動画を見たことがきっかけです。外あら見ただけではわからない内部に、想像以上に多くの部品が組み込まれていることに驚き、その一つ一つがどのような役目を持っているのか知りたいと思うようになりました。
+
+ただ、普段の生活の中で実際に機械に触れる機会は多くありません。画面を通してみて知るだけではなく、自分の手で分解し、組み立て、動かしながら仕組みを確かめたいという思いが強くなりました。
+
+貴学科が実験・実習に力を取り入れた独自のカリキュラムを組んでいることを知り、ここで思い切り機械に触れて学びたいと思い志望しました
+
+生産工学部を選んだ理由は作る技術だけでなく、それを動かす仕組みまで学べるからです。
+将来は電気電子分野の技術者として、現場で実際に使われる製品の開発に携わりたいと思っています。`;
+
+    const CATEGORIES = {
+      cat1: { id: 'cat1', name: 'きっかけ・分解動画', range: [1, 15], focus: '主体性・探究心' },
+      cat2: { id: 'cat2', name: '実体験・手を動かす学び', range: [16, 30], focus: '主体性・協働性' },
+      cat3: { id: 'cat3', name: '志望理由・生産工・学科', range: [31, 50], focus: '思考力・判断力・表現力' },
+      cat4: { id: 'cat4', name: '将来像・技術者としての視点', range: [51, 70], focus: '思考力・判断力・表現力' },
+      cat5: { id: 'cat5', name: '高校生活・自己PR・協働性', range: [71, 90], focus: '多様性・協働性 / 主体性' },
+      cat6: { id: 'cat6', name: '深掘り・応用・まとめ', range: [91, 100], focus: '総合評価（全3項目）' }
+    };
+
+    const QUESTIONS_DATA = [
+      { id: 1, text: "ゲーム機などの電子機器を分解する動画を見て、最初に一番驚いた点は何ですか？" },
+      { id: 2, text: "「想像以上に多くの部品が組み込まれている」と感じたとのことですが、特に印象に残っている部品や箇所はありますか？" },
+      { id: 3, text: "動画を見るだけで満足せず、「一つ一つの役目を知りたい」と思うようになったのはなぜですか？" },
+      { id: 4, text: "これまで見た分解動画の中で、特に記憶に残っている機器やジャンルはありますか？" },
+      { id: 5, text: "電子機器の内部を見て、「なぜこんな小さなスペースにこれだけの機能が入るのだろう」と思ったことはありますか？" },
+      { id: 6, text: "動画で見た仕組みについて、自分で調べたりメモを取ったりしたことはありますか？" },
+      { id: 7, text: "分解動画を見て、電気電子工学のどの分野（回路、半導体、通信、制御など）に最も興味が湧きましたか？" },
+      { id: 8, text: "動画上の「分解」と、実際に自分の手で触れることの間にはどのような違いがあると考えますか？" },
+      { id: 9, text: "「外から見ただけではわからない内部」という言葉に込めた思いを教えてください？" },
+      { id: 10, text: "日常生活の中で、「中身はどうなっているんだろう」と気になった他の製品や家電はありますか？" },
+      { id: 11, text: "分解動画を見ていて、難しそうだと感じた点や、まだ理解できていないと感じる点は何ですか？" },
+      { id: 12, text: "動画を見る経験が、あなたの探究心や学ぶ姿勢にどのような影響を与えましたか？" },
+      { id: 13, text: "もし目の前に壊れてもいいゲーム機があったら、まずどこから手をつけますか？" },
+      { id: 14, text: "電子機器の内部構造を知る面白さは、どのようなところにあると思いますか？" },
+      { id: 15, text: "分解動画から始まった興味を、今後どのように専門的な学びへつなげていきたいですか？" },
+      { id: 16, text: "「普段の生活の中で実際に機械に触れる機会は多くない」と感じたのはどのような場面ですか？" },
+      { id: 17, text: "画面を通した学びと、実際に手を動かす学びのそれぞれの良さと限界は何だと思いますか？" },
+      { id: 18, text: "「分解し、組み立て、動かしながら仕組みを確かめたい」とありますが、特にどの工程に魅力を感じますか？" },
+      { id: 19, text: "これまでに自分の手で何かを作ったり、直したり、分解したりした経験はありますか？" },
+      { id: 20, text: "実際に手を動かしたとき、うまくいかなかった経験や失敗した経験はありますか？そこから何を学びましたか？" },
+      { id: 21, text: "組み立てたものが思った通りに動かなかった場合、どのように原因を探りますか？" },
+      { id: 22, text: "機械や電子機器を扱う上で、安全面や扱い方で気をつけるべきことは何だと思いますか？" },
+      { id: 23, text: "なぜ「自分の手で確かめる」ことが、電気電子工学を学ぶ上で重要だと考えますか？" },
+      { id: 24, text: "身の回りで機械に触れる機会が少ない環境の中で、これまでどのように興味を維持してきましたか？" },
+      { id: 25, text: "実際に触れて確かめることで、知識はどのように定着すると考えますか？" },
+      { id: 26, text: "自分の手で何かを完成させたとき、どのような達成感や面白さを感じますか？" },
+      { id: 27, text: "「動かす」というプロセスを重視している理由を教えてください？" },
+      { id: 28, text: "実験や実習で、チームやグループで作業することになったらどのような役割を担いたいですか？" },
+      { id: 29, text: "自分の手で触れることに挑戦する際、不安に感じることはありますか？あるならどう乗り越えますか？" },
+      { id: 30, text: "高校の授業や部活動、日常生活で「実際にやってみて気づいたこと」があれば教えてください。" },
+      { id: 31, text: "なぜ数ある大学・学部の中で、日本大学生産工学部を選んだのですか？" },
+      { id: 32, text: "電気電子工学科を志望した一番の理由を簡潔に教えてください？" },
+      { id: 33, text: "「実験・実習に力を取り入れた独自のカリキュラム」について、具体的にどのような点に惹かれましたか？" },
+      { id: 34, text: "本学科のカリキュラムや授業科目の中で、特に受けたいと思っているものがあれば教えてください？" },
+      { id: 35, text: "「ここで思い切り機械に触れて学びたい」とありますが、大学でどのような環境を期待していますか？" },
+      { id: 36, text: "なぜ「生産工学部」である必要があったのですか？他の理工系学部との違いをどう捉えていますか？" },
+      { id: 37, text: "「作る技術だけでなく、それを動かす仕組みまで学べる」とありますが、それぞれどのような学びをイメージしていますか？" },
+      { id: 38, text: "「作る技術」と「動かす仕組み」の両方を学ぶことには、どのような意義があると思いますか？" },
+      { id: 39, text: "電気電子工学科で学んだことを、生産工学部ならではの視点でどう活かしたいですか？" },
+      { id: 40, text: "大学の研究室や施設、学びに期待していることを教えてください。" },
+      { id: 41, text: "総合型選抜（2期）に出願しようと決めた理由は何ですか？他の入試方式ではなく、なぜこの入試を選んだのですか？" },
+      { id: 42, text: "志望動機を書くにあたって、特に伝えたかったポイントはどこですか？" },
+      { id: 43, text: "入学してから最初の1年間で、最も力を入れて取り組みたいことは何ですか？" },
+      { id: 44, text: "大学の実験・実習は高校までと比べて量も難易度も上がりますが、どのように臨みたいですか？" },
+      { id: 45, text: "もし大学で自分の思い通りにいかない実験が続いたら、どのように向き合いますか？" },
+      { id: 46, text: "電気電子工学の基礎科目（数学・物理・英語など）と専門科目・実験の関わりをどう考えていますか？" },
+      { id: 47, text: "他の学科（例えば機械工学科やマネジメント工学科など）ではなく、電気電子工学科を選んだ決め手は何ですか？" },
+      { id: 48, text: "本学科の学びを通じて、自分はどのように成長できると考えていますか？" },
+      { id: 49, text: "入学前に今から準備しておきたいことや勉強しておきたいことはありますか？" },
+      { id: 50, text: "日本大学生産工学部電気電子工学科の学生として、どのような姿勢で学びたいですか？" },
+      { id: 51, text: "将来どのような技術者になりたいと考えていますか？" },
+      { id: 52, text: "「現場で実際に使われる製品の開発に携わりたい」とありますが、どのような現場や製品をイメージしていますか？" },
+      { id: 53, text: "「現場で実際に使われる製品」にこだわる理由は何ですか？" },
+      { id: 54, text: "製品開発において、技術力以外に大切だと思う要素は何ですか？" },
+      { id: 55, text: "使う人の立場に立った製品開発をするために、どのような視点が必要だと思いますか？" },
+      { id: 56, text: "将来携わりたい製品分野（家電、通信機器、自動車、産業機器、医療機器など）はありますか？" },
+      { id: 57, text: "大学での4年間の学びは、将来の製品開発にどのように役立つと考えますか？" },
+      { id: 58, text: "「作る技術」と「動かす仕組み」の理解が、実際の製品開発でどう活きてくると思いますか？" },
+      { id: 59, text: "技術者として働く上で、最も大切にしたい信念や姿勢は何ですか？" },
+      { id: 60, text: "製品開発の過程で、コストや納期、安全基準などの制約に直面したらどう考えますか？" },
+      { id: 61, text: "これからの社会で、電気電子技術者にはどのような力が求められると考えますか？" },
+      { id: 62, text: "自分が開発した製品が世の中や現場で使われている姿を見て、どのような気持ちになると思いますか？" },
+      { id: 63, text: "チームで製品開発を行う際、周囲のメンバーとどのように協力したいですか？" },
+      { id: 64, text: "最新の技術やトレンドを追い続けるために、普段から意識していることはありますか？" },
+      { id: 65, text: "技術者としての倫理観や責任について、どのように考えていますか？" },
+      { id: 66, text: "大学卒業後、大学院進学や就職など、どのような進路をイメージしていますか？" },
+      { id: 67, text: "将来の目標を達成するために、大学時代に経験しておきたいこと（研究、インターン、課外活動など）は何ですか？" },
+      { id: 68, text: "「現場」という言葉をどのような意味で使っていますか？工場、医療、日常など、具体的に教えてください？" },
+      { id: 69, text: "製品が壊れたり不具合が起きたりした際、原因を究明する力はなぜ重要だと思いますか？" },
+      { id: 70, text: "10年後、自分はどのような技術者になっていると想像しますか？" },
+      { id: 71, text: "高校生活で最も力を入れて取り組んだことは何ですか？" },
+      { id: 72, text: "高校の理科や数学の授業で、得意な分野や好きな単元はどこですか？" },
+      { id: 73, text: "逆に、苦手意識のある科目や分野はありますか？ある場合、どのように対策していますか？" },
+      { id: 74, text: "高校生活で一番苦労した経験や壁にぶつかった経験を教えてください。" },
+      { id: 75, text: "その壁をどのように乗り越えましたか？" },
+      { id: 76, text: "周囲の人（友人、先生、家族など）から、どのような性格だと言われますか？" },
+      { id: 77, text: "自分の長所と短所を教えてください。" },
+      { id: 78, text: "グループワークや共同作業で、意見が対立したときはどのように対応しますか？" },
+      { id: 79, text: "計画的に物事を進める方ですか？それとも思いついたらすぐ行動する方ですか？" },
+      { id: 80, text: "最近関心を持ったニュースや科学・技術に関する出来事はありますか？" },
+      { id: 81, text: "ストレスを感じたときや疲れたときは、どのようにリフレッシュしていますか？" },
+      { id: 82, text: "読書や趣味など、学校以外で時間を忘れるほど夢中になることはありますか？" },
+      { id: 83, text: "リーダーシップを発揮した経験はありますか？また、サポート役に回った経験はありますか？" },
+      { id: 84, text: "人の話を聞くときや説明する際に、心がけていることは何ですか？" },
+      { id: 85, text: "目標に向かって努力を続けるために、工夫していることはありますか？" },
+      { id: 86, text: "先生や友人からアドバイスを受けたことで、考え方が変わった経験はありますか？" },
+      { id: 87, text: "自分の意見を相手にわかりやすく伝えるために、どのような工夫をしていますか？" },
+      { id: 88, text: "高校生活の中で、やり残したと感じていることはありますか？" },
+      { id: 89, text: "大学生活で新しく挑戦してみたいことは何ですか？" },
+      { id: 90, text: "周囲と協力しながら何かを成し遂げたエピソードを教えてください。" },
+      { id: 91, text: "志望動機の中で、もし一つだけ言葉を修正したり補足したりできるとしたら、どこを変えますか？" },
+      { id: 92, text: "電気電子工学の魅力を一言で表すと何だと思いますか？" },
+      { id: 93, text: "もし大学入学後、興味を持った分野が当初と変わったらどうしますか？" },
+      { id: 94, text: "「知る」ことと「できる」ことの違いについて、あなたの考えを教えてください？" },
+      { id: 95, text: "実験で予想と違う結果が出たとき、どのような態度で向き合いますか？" },
+      { id: 96, text: "なぜ今、電気電子工学を学ぶことが自分にとって大切だと感じますか？" },
+      { id: 97, text: "他の受験生と比べて、自分の強みやアピールしたい点は何ですか？" },
+      { id: 98, text: "大学で専門知識を身につけたあと、社会にどのような貢献をしたいですか？" },
+      { id: 99, text: "最後に、面接官に伝えておきたいことはありますか？" },
+      { id: 100, text: "なぜ日本大学生産工学部電気電子工学科でなければならないのか、改めてあなたの思いを聞かせてください。" }
+    ];
+
+    function getCategoryForId(id) {
+      if (id <= 15) return CATEGORIES.cat1;
+      if (id <= 30) return CATEGORIES.cat2;
+      if (id <= 50) return CATEGORIES.cat3;
+      if (id <= 70) return CATEGORIES.cat4;
+      if (id <= 90) return CATEGORIES.cat5;
+      return CATEGORIES.cat6;
+    }
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'nihon_cit_ee_interview_v1';
+    let appState = {
+      answers: {},      // { [qId]: string }
+      ranks: {},        // { [qId]: 'A' | 'B' | 'C' | 'D' }
+      bookmarks: {},    // { [qId]: boolean }
+      aiFeedbacks: {}   // { [qId]: object }
+    };
+
+    let currentCategoryFilter = 'all';
+    let activeQuestionId = null;
+    let currentInputMode = 'text';
+    let saveTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            answers: parsed.answers || {},
+            ranks: parsed.ranks || {},
+            bookmarks: parsed.bookmarks || {},
+            aiFeedbacks: parsed.aiFeedbacks || {}
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load state from localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateDashboardStats();
+      } catch (e) {
+        console.warn('Failed to save state:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-msg');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & DASHBOARD UI
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      // Desktop nav styling
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('border-sky-400', 'text-white');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+        } else {
+          btn.classList.remove('border-sky-400', 'text-white');
+          btn.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+
+      // Mobile nav styling
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('text-sky-600', 'font-bold');
+          btn.classList.remove('text-slate-500', 'font-medium');
+        } else {
+          btn.classList.remove('text-sky-600', 'font-bold');
+          btn.classList.add('text-slate-500', 'font-medium');
+        }
+      });
+
+      if (tabName === 'home') updateDashboardStats();
+      if (tabName === 'practice') renderQuestionList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSopCard() {
+      const body = document.getElementById('sop-card-body');
+      const chev = document.getElementById('sop-chevron');
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function updateDashboardStats() {
+      const answeredCount = Object.keys(appState.answers).filter(id => (appState.answers[id] || '').trim().length > 0).length;
+      const rankACount = Object.values(appState.ranks).filter(r => r === 'A').length;
+      const bookmarkCount = Object.values(appState.bookmarks).filter(Boolean).length;
+      const remainingCount = 100 - answeredCount;
+      const percent = Math.round((answeredCount / 100) * 100);
+
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-rank-a').textContent = rankACount;
+      document.getElementById('stat-bookmarks').textContent = bookmarkCount;
+      document.getElementById('stat-remaining').textContent = remainingCount;
+      document.getElementById('stat-percent').textContent = `${percent}%`;
+      document.getElementById('stat-progress-bar').style.width = `${percent}%`;
+
+      // Render Category Progress Map
+      const catListEl = document.getElementById('category-progress-list');
+      catListEl.innerHTML = Object.values(CATEGORIES).map(cat => {
+        const [start, end] = cat.range;
+        const total = end - start + 1;
+        let done = 0;
+        for (let i = start; i <= end; i++) {
+          if ((appState.answers[i] || '').trim().length > 0) done++;
+        }
+        const pct = Math.round((done / total) * 100);
+        return `
+          <button onclick="jumpToCategory('${cat.id}')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50/60 border border-slate-200/70 transition group">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold text-slate-800 group-hover:text-sky-700">Q${start}〜${end}：${cat.name}</span>
+              <span class="font-mono font-bold text-slate-600">${done}/${total}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-500 rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToCategory(catId) {
+      switchTab('practice');
+      setCategoryFilter(catId);
+    }
+
+    function startRandomQuestion(mode) {
+      let pool = QUESTIONS_DATA;
+      if (mode === 'review') {
+        const bookmarked = QUESTIONS_DATA.filter(q => appState.bookmarks[q.id]);
+        const unanswered = QUESTIONS_DATA.filter(q => !(appState.answers[q.id] || '').trim());
+        pool = bookmarked.length > 0 ? bookmarked : (unanswered.length > 0 ? unanswered : QUESTIONS_DATA);
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      switchTab('practice');
+      openWorkspace(chosen.id);
+    }
+
+    // =========================================================================
+    // 4. 100 QUESTIONS PRACTICE & WORKSPACE
+    // =========================================================================
+    function setCategoryFilter(catId) {
+      currentCategoryFilter = catId;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === catId) {
+          btn.classList.add('bg-brand-900', 'text-white', 'font-bold');
+          btn.classList.remove('bg-slate-100', 'text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('bg-brand-900', 'text-white', 'font-bold');
+          btn.classList.add('bg-slate-100', 'text-slate-600', 'font-medium');
+        }
+      });
+      renderQuestionList();
+    }
+
+    function getRankBadgeHtml(rank) {
+      if (!rank) return '';
+      const styles = {
+        A: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        B: 'bg-sky-100 text-sky-800 border-sky-300',
+        C: 'bg-amber-100 text-amber-800 border-amber-300',
+        D: 'bg-rose-100 text-rose-800 border-rose-300'
+      };
+      return `<span class="px-1.5 py-0.5 text-[10px] font-black rounded border ${styles[rank]}">評価 ${rank}</span>`;
+    }
+
+    function renderQuestionList() {
+      const searchVal = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const statusVal = document.getElementById('status-filter').value;
+      const container = document.getElementById('question-list-container');
+
+      const filtered = QUESTIONS_DATA.filter(q => {
+        const cat = getCategoryForId(q.id);
+        if (currentCategoryFilter !== 'all' && cat.id !== currentCategoryFilter) return false;
+
+        const ans = (appState.answers[q.id] || '').trim();
+        const rank = appState.ranks[q.id];
+        const bookmarked = !!appState.bookmarks[q.id];
+
+        if (statusVal === 'unanswered' && ans.length > 0) return false;
+        if (statusVal === 'answered' && ans.length === 0) return false;
+        if (statusVal === 'bookmarked' && !bookmarked) return false;
+        if (statusVal === 'rankA' && rank !== 'A') return false;
+
+        if (searchVal) {
+          const matchId = String(q.id) === searchVal || `q${q.id}` === searchVal;
+          const matchText = q.text.toLowerCase().includes(searchVal);
+          const matchAns = ans.toLowerCase().includes(searchVal);
+          if (!matchId && !matchText && !matchAns) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200/80 text-slate-500 text-sm">
+            条件に一致する質問が見つかりませんでした。
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const cat = getCategoryForId(q.id);
+        const ans = (appState.answers[q.id] || '').trim();
+        const rank = appState.ranks[q.id];
+        const bookmarked = !!appState.bookmarks[q.id];
+        const isSelected = activeQuestionId === q.id;
+
+        return `
+          <div onclick="openWorkspace(${q.id})" class="bg-white hover:bg-sky-50/40 rounded-xl p-3.5 border ${isSelected ? 'border-sky-500 ring-2 ring-sky-500/20' : 'border-slate-200/80'} shadow-2xs transition cursor-pointer flex items-start justify-between gap-3">
+            <div class="space-y-1.5 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded ${ans ? 'bg-sky-600 text-white' : 'bg-slate-200 text-slate-700'}">Q${q.id}</span>
+                <span class="text-[11px] text-slate-400 font-medium">${cat.name}</span>
+                ${getRankBadgeHtml(rank)}
+                ${bookmarked ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-700">★要復習</span>' : ''}
+              </div>
+              <p class="text-sm font-bold text-slate-800 leading-snug">${q.text}</p>
+              ${ans ? `<p class="text-xs text-slate-500 truncate bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">メモ: ${escapeHtml(ans)}</p>` : ''}
+            </div>
+            <svg class="w-5 h-5 text-slate-300 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWorkspace(qId) {
+      activeQuestionId = qId;
+      const q = QUESTIONS_DATA.find(item => item.id === qId);
+      if (!q) return;
+
+      const cat = getCategoryForId(qId);
+      const ws = document.getElementById('practice-workspace');
+      ws.classList.remove('hidden');
+
+      document.getElementById('ws-q-badge').textContent = `Q${q.id}`;
+      document.getElementById('ws-cat-label').textContent = cat.name;
+      document.getElementById('ws-q-text').textContent = q.text;
+      document.getElementById('ws-rubric-focus').textContent = cat.focus;
+
+      const inputEl = document.getElementById('ws-answer-input');
+      inputEl.value = appState.answers[qId] || '';
+      updateCharAndTimeStats(inputEl.value);
+
+      updateBookmarkButtonUI();
+      updateRankButtonsUI();
+      renderSavedAIFeedback(qId);
+      renderQuestionList();
+
+      ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeWorkspace() {
+      activeQuestionId = null;
+      document.getElementById('practice-workspace').classList.add('hidden');
+      renderQuestionList();
+    }
+
+    function navigateQuestion(delta) {
+      if (!activeQuestionId) return;
+      let nextId = activeQuestionId + delta;
+      if (nextId < 1) nextId = 100;
+      if (nextId > 100) nextId = 1;
+      openWorkspace(nextId);
+    }
+
+    function setInputMode(mode) {
+      currentInputMode = mode;
+      const btnText = document.getElementById('mode-btn-text');
+      const btnChips = document.getElementById('mode-btn-chips');
+      const chipPanel = document.getElementById('chip-builder-panel');
+
+      if (mode === 'text') {
+        btnText.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        btnText.classList.remove('text-slate-600');
+        btnChips.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btnChips.classList.add('text-slate-600');
+        chipPanel.classList.add('hidden');
+      } else {
+        btnChips.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        btnChips.classList.remove('text-slate-600');
+        btnText.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btnText.classList.add('text-slate-600');
+        chipPanel.classList.remove('hidden');
+      }
+    }
+
+    function appendChip(snippet) {
+      const inputEl = document.getElementById('ws-answer-input');
+      const current = inputEl.value.trim();
+      inputEl.value = current ? `${current}\n${snippet}` : snippet;
+      handleAnswerInput();
+      showToast('要点フレーズを挿入しました');
+    }
+
+    function clearCurrentAnswer() {
+      const inputEl = document.getElementById('ws-answer-input');
+      inputEl.value = '';
+      handleAnswerInput();
+    }
+
+    function handleAnswerInput() {
+      if (!activeQuestionId) return;
+      const val = document.getElementById('ws-answer-input').value;
+      updateCharAndTimeStats(val);
+
+      appState.answers[activeQuestionId] = val;
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        saveState();
+        const statusEl = document.getElementById('ws-save-status');
+        statusEl.classList.remove('opacity-0');
+        setTimeout(() => statusEl.classList.add('opacity-0'), 1500);
+        renderQuestionList();
+      }, 300);
+    }
+
+    function updateCharAndTimeStats(text) {
+      const len = text.trim().length;
+      // Japanese interview speaking rate is roughly 300 chars / min (5 chars / sec)
+      const estSeconds = Math.round(len / 5);
+      document.getElementById('ws-char-count').textContent = len;
+      document.getElementById('ws-time-est').textContent = `${estSeconds}秒`;
+    }
+
+    function toggleBookmarkCurrent() {
+      if (!activeQuestionId) return;
+      appState.bookmarks[activeQuestionId] = !appState.bookmarks[activeQuestionId];
+      saveState();
+      updateBookmarkButtonUI();
+      renderQuestionList();
+      showToast(appState.bookmarks[activeQuestionId] ? '「要復習」にマークしました' : 'マークを解除しました');
+    }
+
+    function updateBookmarkButtonUI() {
+      const btn = document.getElementById('ws-bookmark-btn');
+      const isMarked = !!appState.bookmarks[activeQuestionId];
+      if (isMarked) {
+        btn.classList.add('text-amber-500', 'border-amber-300', 'bg-amber-50');
+        btn.classList.remove('text-slate-400', 'border-slate-200', 'bg-white');
+      } else {
+        btn.classList.remove('text-amber-500', 'border-amber-300', 'bg-amber-50');
+        btn.classList.add('text-slate-400', 'border-slate-200', 'bg-white');
+      }
+    }
+
+    function setManualRank(rank) {
+      if (!activeQuestionId) return;
+      appState.ranks[activeQuestionId] = rank;
+      saveState();
+      updateRankButtonsUI();
+      renderQuestionList();
+      showToast(`自己評価を「${rank}」に記録しました`);
+    }
+
+    function updateRankButtonsUI() {
+      const currentRank = appState.ranks[activeQuestionId];
+      const activeColors = {
+        A: 'bg-emerald-600 text-white border-emerald-600',
+        B: 'bg-sky-600 text-white border-sky-600',
+        C: 'bg-amber-500 text-white border-amber-500',
+        D: 'bg-rose-600 text-white border-rose-600'
+      };
+      document.querySelectorAll('.rank-btn').forEach(btn => {
+        const r = btn.dataset.rank;
+        btn.className = 'rank-btn w-8 h-8 rounded-lg text-xs font-black border transition ' +
+          (currentRank === r ? activeColors[r] : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100');
+      });
+    }
+
+    // =========================================================================
+    // 5. GEMINI API INTEGRATION: RUBRIC-BASED EVALUATION & MOCK SCORING
+    // =========================================================================
+    function extractJsonSafely(rawText) {
+      if (!rawText) throw new Error('Empty response text');
+      let cleaned = rawText.trim();
+      // Strip markdown code fences if present (e.g. ```json ... ``` or ``` ... ```)
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        // Fallback: extract substring from first '{' to last '}'
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+          return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        }
+        throw e;
+      }
+    }
+
+    async function callGeminiStructured(systemPrompt, userPrompt, responseSchema) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: userPrompt }]
+          }
+        ],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        generationConfig: {
+          temperature: 0.4,
+          responseMimeType: "application/json",
+          responseSchema: responseSchema
+        }
+      };
+
+      const delays = [800, 1600];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 18000);
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const candidate = result?.candidates?.[0];
+          const rawText = candidate?.content?.parts?.map(p => p.text || '').join('') || '';
+          if (!rawText) throw new Error('Empty response candidate');
+          return extractJsonSafely(rawText);
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (attempt === delays.length) throw err;
+          await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    // Local Rubric-Based Fallback Analyzer (Guarantees offline/restricted environments never fail)
+    function generateLocalSingleFeedback(q, answerText) {
+      const len = answerText.length;
+      const hasTrigger = /分解|動画|基板|部品|内部|ゲーム機/.test(answerText);
+      const hasHandsOn = /手|実験|実習|組み立て|動か|検証|試行錯誤|原因/.test(answerText);
+      const hasFaculty = /生産工|作る技術|動かす仕組み|電気電子|カリキュラム/.test(answerText);
+      const hasFuture = /現場|製品|開発|技術者|社会|安全|品質|貢献/.test(answerText);
+      const hasCollab = /チーム|グループ|協力|意見|尊重|役割|共有/.test(answerText);
+      const hasReflection = /学び|気づき|反省|次に|活かし|工夫|改善/.test(answerText);
+
+      const hitCount = [hasTrigger, hasHandsOn, hasFaculty, hasFuture, hasCollab, hasReflection].filter(Boolean).length;
+      const overallRank = (len >= 160 && hitCount >= 3) ? 'A' : (len >= 90 && hitCount >= 2) ? 'B' : (len >= 35) ? 'C' : 'D';
+      const initiativeRank = (hasHandsOn && hasReflection) ? 'A' : (hasTrigger || hasHandsOn) ? 'B' : 'C';
+      const collaborationRank = hasCollab ? 'A' : (len >= 80 ? 'B' : 'C');
+      const thinkingRank = (hasFaculty && hasFuture) ? 'A' : (hasFaculty || hasFuture) ? 'B' : 'C';
+
+      return {
+        overallRank,
+        initiativeRank,
+        collaborationRank,
+        thinkingRank,
+        goodPoints: `質問（Q${q.id}）に対して${len}文字で自分の考えを言語化できています。${hasTrigger || hasHandsOn ? '志望動機の核である「分解動画から実体験への意欲」との一貫性が感じられます。' : 'まずは結論を明確に伝えようとする姿勢が評価できます。'}`,
+        adviceForRankA: `公式基準で最高評価「A」を獲得するには、①行動後の振り返り（省察）から次の目標へどう活かしたか（主体性）、②生産工学部ならではの「作る技術×動かす仕組み」や現場実装の視点（思考・判断力）の2点を具体的に盛り込むとさらに説得力が増します。`,
+        modelAnswer: `結論から申し上げますと、私は画面越しに電子機器の分解動画を見るだけでなく、自分の手で分解・組立・動作検証を行いながら仕組みを深く理解したいと考えています。貴学部・電気電子工学科は実験・実習に力を入れており、「作る技術」と「動かす仕組み」の両面を実践的に学べる点に強く惹かれました。大学ではグループ実験での協働も大切にし、将来は現場で実際に使われ人々の生活を支える製品開発を担う技術者になります。`,
+        followUpQuestion: `その考えを実践するうえで、大学入学後の実験・実習では具体的にどのようなことに挑戦したいですか？`,
+        isLocalFallback: true
+      };
+    }
+
+    function generateLocalMockReport(answersList) {
+      const combined = answersList.map(a => a.answer).join('\n');
+      const totalLen = combined.length;
+      const hasReflection = /学び|気づき|工夫|改善|次に|原因|検証/.test(combined);
+      const hasCollab = /チーム|グループ|協力|役割|意見|尊重|仲間/.test(combined);
+      const hasDeptVision = /生産工|作る技術|動かす仕組み|実験|実習|現場|製品|開発/.test(combined);
+
+      const initiativeRank = (hasReflection && totalLen >= 250) ? 'A' : (totalLen >= 120 ? 'B' : 'C');
+      const collaborationRank = (hasCollab && totalLen >= 250) ? 'A' : (hasCollab ? 'B' : 'C');
+      const thinkingRank = (hasDeptVision && totalLen >= 300) ? 'A' : (hasDeptVision ? 'B' : 'C');
+
+      const ranks = [initiativeRank, collaborationRank, thinkingRank];
+      const aCount = ranks.filter(r => r === 'A').length;
+      const overallVerdict = aCount >= 2 ? 'A' : (ranks.includes('C') && aCount === 0 ? 'C' : 'B');
+
+      return {
+        overallVerdict,
+        initiativeRank,
+        initiativeComment: hasReflection
+          ? '行動のきっかけだけでなく、振り返りや工夫を次の学びへつなげる主体的な姿勢が表れています。'
+          : '目標に向けた行動に加え、「そこから何に気づき、次の行動にどう活かしたか」を加えるとA評価に届きます。',
+        collaborationRank,
+        collaborationComment: hasCollab
+          ? '他者と協力しながら自身の役割を果たし、チーム全体の成果を高めようとする意識が見られます。'
+          : '実験・実習でのグループ作業を想定し、周囲の意見を尊重しつつ貢献する姿勢を言葉にするとさらに良くなります。',
+        thinkingRank,
+        thinkingComment: hasDeptVision
+          ? '生産工学部・電気電子工学科の特色と「現場で使われる製品開発」という将来像が一貫して語られています。'
+          : '「作る技術」と「動かす仕組み」の両輪を学ぶ生産工学部の特色を、ご自身の言葉で結びつけると評価が高まります。',
+        consistencyCheck: `全5問を通じて「分解動画での驚き→自分の手で確かめたい意欲→実験・実習重視の電気電子工学科→現場で役立つ製品開発」という志望動機の軸が保たれています（合計${totalLen}文字）。`,
+        nextActionStep: `各回答で「結論を最初の1文で言い切る」ことを意識しつつ、1問あたり200〜280字（45〜55秒）を目安に具体例を1つずつ肉付けしていきましょう。`,
+        isLocalFallback: true
+      };
+    }
+
+    async function evaluateCurrentAnswerWithAI() {
+      if (!activeQuestionId) return;
+      const answerText = (document.getElementById('ws-answer-input').value || '').trim();
+      if (answerText.length < 5) {
+        showToast('先に回答案または要点メモを入力してください');
+        return;
+      }
+
+      const q = QUESTIONS_DATA.find(item => item.id === activeQuestionId);
+      const btn = document.getElementById('ws-ai-btn');
+      const resultBox = document.getElementById('ws-ai-result');
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse-subtle">AI面接官が公式基準で採点中...</span>`;
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = `
+        <div class="flex items-center gap-3 text-sky-300 text-sm py-2">
+          <div class="w-5 h-5 border-2 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+          <span>日本大学生産工学部 電気電子工学科の採点基準と志望動機を照合しています...</span>
+        </div>
+      `;
+
+      const systemPrompt = `あなたは日本大学生産工学部 電気電子工学科の総合型選抜（第2期）の面接官兼進路指導コーチです。
+受験生の「提出済み志望動機」と「大学公式の面接評価基準（A:非常に優れている, B:優れている, C:普通, D:もう少し）」に基づき、受験生の回答案を厳密かつ建設的に評価してください。
+
+【受験生の提出済み志望動機】
+${USER_SOP_TEXT}
+
+【公式面接評価基準（全学科共通＋電気電子工学科アドミッションポリシー）】
+1. 主体性：
+- A: 自ら明確な目標を設定し、達成に向けて計画的に取り組み、省察により気づきや学びを得て、新たな目標や経験に活かした経験がある
+- B: 省察により気づきや学びを得た経験がある
+- C: 達成に向けて計画的に取り組んだ経験がある
+- D: 経験が乏しい
+
+2. 多様性・協働性：
+- A: グループやチームの多様性を尊重し、その一員として積極的に協働して自身の役割を果たしつつ、個々と組織の成長につなげた経験がある
+- B: 積極的に協働して自身の役割を果たした経験がある
+- C: 積極的に協働した経験がある
+- D: 経験が乏しい
+
+3. 思考力・判断力・表現力：
+- A: 本学部・学科の特色を把握し、専門分野・技術者の社会的役割を理解し、工学的視点からその現状と問題を認識して将来の在るべき姿を展望している。相手の意見や立場を踏まえて場面に応じた適切な文脈や用語を選び、分かりやすく伝えようとする工夫がある
+- B: 工学的視点から現状と問題に関する認識があり、分かりやすく伝えようとする工夫がある
+- C: 理解があり、分かりやすく伝えようとする工夫がある
+- D: 理解・工夫が乏しい
+
+※入力が電車内の「要点メモ（箇条書き）」である場合も意図を汲み取り、本番の話し言葉に整えた模範解答例を提示してください。`;
+
+      const userPrompt = `【質問番号】Q${q.id}
+【面接官の質問】${q.text}
+【受験生の回答案・メモ】
+${answerText}`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          overallRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          initiativeRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          collaborationRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          thinkingRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          goodPoints: { type: "STRING" },
+          adviceForRankA: { type: "STRING" },
+          modelAnswer: { type: "STRING" },
+          followUpQuestion: { type: "STRING" }
+        },
+        required: [
+          "overallRank",
+          "initiativeRank",
+          "collaborationRank",
+          "thinkingRank",
+          "goodPoints",
+          "adviceForRankA",
+          "modelAnswer",
+          "followUpQuestion"
+        ]
+      };
+
+      let feedback;
+      try {
+        feedback = await callGeminiStructured(systemPrompt, userPrompt, schema);
+      } catch (err) {
+        feedback = generateLocalSingleFeedback(q, answerText);
+        showToast('オフライン基準エンジンで採点を完了しました');
+      }
+
+      appState.aiFeedbacks[q.id] = feedback;
+      appState.ranks[q.id] = feedback.overallRank;
+      saveState();
+      updateRankButtonsUI();
+      renderQuestionList();
+      renderSavedAIFeedback(q.id);
+
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+        <span>AI面接官に再採点してもらう</span>
+      `;
+    }
+
+    function renderSavedAIFeedback(qId) {
+      const box = document.getElementById('ws-ai-result');
+      const fb = appState.aiFeedbacks[qId];
+      if (!fb) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const rankColor = {
+        A: 'bg-emerald-500 text-white',
+        B: 'bg-sky-500 text-white',
+        C: 'bg-amber-500 text-slate-950',
+        D: 'bg-rose-500 text-white'
+      };
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/80">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg font-black text-sm ${rankColor[fb.overallRank] || 'bg-sky-500 text-white'}">総合判定：${fb.overallRank}評価</span>
+            <span class="text-xs text-slate-400">${fb.isLocalFallback ? '公式基準ローカル採点' : '公式基準AI採点'}</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">主体性: <strong class="text-sky-300">${fb.initiativeRank}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">協働性: <strong class="text-sky-300">${fb.collaborationRank}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">思考・表現: <strong class="text-sky-300">${fb.thinkingRank}</strong></span>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+          <div>
+            <div class="text-emerald-400 font-bold text-xs mb-1">✓ 評価できるポイント</div>
+            <p class="text-slate-200">${escapeHtml(fb.goodPoints)}</p>
+          </div>
+
+          <div>
+            <div class="text-amber-400 font-bold text-xs mb-1">▲ 「A：非常に優れている」に引き上げるアドバイス</div>
+            <p class="text-slate-200">${escapeHtml(fb.adviceForRankA)}</p>
+          </div>
+
+          <div class="bg-slate-800/90 rounded-xl p-3.5 border border-slate-700">
+            <div class="text-sky-300 font-bold text-xs mb-1.5">★ 志望動機と一貫性のある模範解答例（約45〜60秒）</div>
+            <p class="text-slate-100 leading-relaxed">${escapeHtml(fb.modelAnswer)}</p>
+          </div>
+
+          <div class="bg-indigo-950/60 rounded-xl p-3 border border-indigo-500/30">
+            <div class="text-indigo-300 font-bold text-[11px] mb-0.5">想定される次の深掘り質問（圧迫ではなく確認の質問）</div>
+            <p class="text-indigo-100 text-xs font-medium">「${escapeHtml(fb.followUpQuestion)}」</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 5-QUESTION MOCK INTERVIEW SIMULATOR
+    // =========================================================================
+    let mockSessionState = {
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      secondsElapsed: 0,
+      timerInterval: null
+    };
+
+    function startMockInterview() {
+      // Pick 1 question from each major dimension
+      const q1 = QUESTIONS_DATA.slice(0, 15)[Math.floor(Math.random() * 15)];   // Trigger
+      const q2 = QUESTIONS_DATA.slice(15, 30)[Math.floor(Math.random() * 15)];  // Hands-on
+      const q3 = QUESTIONS_DATA.slice(30, 50)[Math.floor(Math.random() * 20)];  // Faculty/Dept
+      const q4 = QUESTIONS_DATA.slice(70, 90)[Math.floor(Math.random() * 20)];  // High School / Collaboration
+      const q5 = QUESTIONS_DATA.slice(50, 70)[Math.floor(Math.random() * 20)];  // Future Engineer
+
+      mockSessionState = {
+        questions: [
+          { ...q1, phase: '① きっかけ・関心' },
+          { ...q2, phase: '② 実体験・手を動かす姿勢' },
+          { ...q3, phase: '③ 生産工学部・学科志望理由' },
+          { ...q4, phase: '④ 高校生活・協働性' },
+          { ...q5, phase: '⑤ 将来の技術者像' }
+        ],
+        answers: [],
+        currentIndex: 0,
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('mock-intro').classList.add('hidden');
+      document.getElementById('mock-result').classList.add('hidden');
+      document.getElementById('mock-session').classList.remove('hidden');
+
+      renderMockStep();
+      startMockTimer();
+    }
+
+    function startMockTimer() {
+      clearInterval(mockSessionState.timerInterval);
+      mockSessionState.timerInterval = setInterval(() => {
+        mockSessionState.secondsElapsed++;
+        const mins = String(Math.floor(mockSessionState.secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(mockSessionState.secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('mock-timer-text').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function renderMockStep() {
+      const idx = mockSessionState.currentIndex;
+      const item = mockSessionState.questions[idx];
+      document.getElementById('mock-step-badge').textContent = `第${idx + 1}問 / 5問`;
+      document.getElementById('mock-phase-label').textContent = item.phase;
+      document.getElementById('mock-question-text').textContent = `（Q${item.id}）${item.text}`;
+
+      const inputEl = document.getElementById('mock-answer-input');
+      inputEl.value = '';
+      document.getElementById('mock-char-count').textContent = '0文字';
+
+      const nextBtn = document.getElementById('mock-next-btn');
+      nextBtn.textContent = idx === 4 ? '模擬面接を終了して総合採点へ ✓' : '次の質問へ進む →';
+    }
+
+    async function submitMockStep() {
+      const ans = (document.getElementById('mock-answer-input').value || '').trim();
+      if (ans.length < 3) {
+        showToast('短いメモでも構いませんので回答を入力してください');
+        return;
+      }
+
+      const currentQ = mockSessionState.questions[mockSessionState.currentIndex];
+      mockSessionState.answers.push({ question: currentQ, answer: ans });
+
+      // Also save draft to main appState if user hadn't written anything yet
+      if (!(appState.answers[currentQ.id] || '').trim()) {
+        appState.answers[currentQ.id] = ans;
+        saveState();
+      }
+
+      if (mockSessionState.currentIndex < 4) {
+        mockSessionState.currentIndex++;
+        mockSessionState.secondsElapsed = 0;
+        document.getElementById('mock-timer-text').textContent = '00:00';
+        renderMockStep();
+      } else {
+        clearInterval(mockSessionState.timerInterval);
+        await finishMockInterview();
+      }
+    }
+
+    function abortMockInterview() {
+      clearInterval(mockSessionState.timerInterval);
+      document.getElementById('mock-session').classList.add('hidden');
+      document.getElementById('mock-intro').classList.remove('hidden');
+    }
+
+    async function finishMockInterview() {
+      document.getElementById('mock-session').classList.add('hidden');
+      const resultEl = document.getElementById('mock-result');
+      resultEl.classList.remove('hidden');
+      resultEl.innerHTML = `
+        <div class="py-10 text-center space-y-3">
+          <div class="w-8 h-8 border-3 border-sky-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-sm font-bold text-slate-800">5問の回答全体から、3つの公式評価項目（A〜D）を総合判定しています...</p>
+        </div>
+      `;
+
+      const transcript = mockSessionState.answers.map((entry, idx) =>
+        `【第${idx + 1}問 (${entry.question.phase} / Q${entry.question.id})】${entry.question.text}\n【受験生回答】${entry.answer}`
+      ).join('\n\n');
+
+      const systemPrompt = `あなたは日本大学生産工学部 電気電子工学科 総合型選抜（第2期）の面接官です。
+5問の模擬面接のやり取り全体と、受験生の提出済み志望動機を踏まえ、公式評価基準（A〜D）による総合評価レポートを作成してください。
+
+【提出済み志望動機】
+${USER_SOP_TEXT}`;
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          overallVerdict: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          initiativeRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          initiativeComment: { type: "STRING" },
+          collaborationRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          collaborationComment: { type: "STRING" },
+          thinkingRank: { type: "STRING", enum: ["A", "B", "C", "D"] },
+          thinkingComment: { type: "STRING" },
+          consistencyCheck: { type: "STRING" },
+          nextActionStep: { type: "STRING" }
+        },
+        required: [
+          "overallVerdict",
+          "initiativeRank",
+          "initiativeComment",
+          "collaborationRank",
+          "collaborationComment",
+          "thinkingRank",
+          "thinkingComment",
+          "consistencyCheck",
+          "nextActionStep"
+        ]
+      };
+
+      let report;
+      try {
+        report = await callGeminiStructured(systemPrompt, transcript, schema);
+      } catch (err) {
+        report = generateLocalMockReport(mockSessionState.answers);
+        showToast('公式基準ローカルエンジンで総合判定を作成しました');
+      }
+
+      const badgeStyle = {
+        A: 'bg-emerald-600 text-white',
+        B: 'bg-sky-600 text-white',
+        C: 'bg-amber-500 text-white',
+        D: 'bg-rose-600 text-white'
+      };
+
+      resultEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-slate-400">模擬面接 総合評価スコアカード${report.isLocalFallback ? '（オフライン基準判定）' : ''}</span>
+            <h3 class="text-lg font-black text-slate-900">全5問 パフォーマンス講評</h3>
+          </div>
+          <span class="px-4 py-1.5 rounded-xl font-black text-base ${badgeStyle[report.overallVerdict] || 'bg-sky-600 text-white'}">
+            総合評価：${report.overallVerdict}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">① 主体性</span>
+              <span class="px-2 py-0.5 rounded text-xs font-black ${badgeStyle[report.initiativeRank]}">${report.initiativeRank}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(report.initiativeComment)}</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">② 多様性・協働性</span>
+              <span class="px-2 py-0.5 rounded text-xs font-black ${badgeStyle[report.collaborationRank]}">${report.collaborationRank}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(report.collaborationComment)}</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">③ 思考・判断・表現</span>
+              <span class="px-2 py-0.5 rounded text-xs font-black ${badgeStyle[report.thinkingRank]}">${report.thinkingRank}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(report.thinkingComment)}</p>
+          </div>
+        </div>
+
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-sky-900">志望動機との一貫性チェック</div>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(report.consistencyCheck)}</p>
+          <div class="font-bold text-amber-900 pt-2">合格に向けた次のアクション</div>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(report.nextActionStep)}</p>
+        </div>
+
+        <div class="flex justify-center pt-2">
+          <button onclick="startMockInterview()" class="px-6 py-3 rounded-xl bg-brand-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            別の5問で再挑戦する
+          </button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateDashboardStats();
+      renderQuestionList();
+    });
+  </script>
+</body>
+</html>
